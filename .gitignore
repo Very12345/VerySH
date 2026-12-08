@@ -33,6 +33,7 @@ dist/
 # Downloaded platform executables, rebuilt via tools/fetch_pku3b.py
 interop/autopku/bin/
 editor/server/target/
+syntax/target/
 
 # Local credentials and machine-specific files
 .env

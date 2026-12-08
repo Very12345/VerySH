@@ -103,10 +103,10 @@ def invoke(host,file,backend='ir',debug=False):
  finally:
   if p.poll()is None:p.kill();p.communicate()
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--host',type=Path,default=ROOT/'.cache/cmake-x64/bin/vwtcc.exe');ap.add_argument('--artifacts',action='store_true');ap.add_argument('--debug',action='store_true');a=ap.parse_args();host=a.host.resolve();records=[]
+ ap=argparse.ArgumentParser();ap.add_argument('--host',type=Path,default=ROOT/'.cache/cmake-x64/bin/vwtcc.exe');ap.add_argument('--backend',choices=['ir','jit','both'],default='both' if os.name=='nt' else 'ir');ap.add_argument('--artifacts',action='store_true');ap.add_argument('--debug',action='store_true');a=ap.parse_args();host=a.host.resolve();records=[]
  with tempfile.TemporaryDirectory(prefix='generics-',dir=ROOT/'.cache')as temp:
   work=Path(temp);file=work/'core.verysh';file.write_text(CORE,encoding='utf8')
-  for backend in ['ir','jit']:
+  for backend in (['ir','jit'] if a.backend=='both' else [a.backend]):
    r=invoke(host,file,backend);assert r.returncode==0 and r.stdout==EXPECTED,(backend,r.stdout,r.stderr);records.append(backend)
   if a.debug:
    r=invoke(host,file,debug=True);assert r.returncode==0 and r.stdout==EXPECTED,(r.stdout,r.stderr);records.append('debug/unfused')

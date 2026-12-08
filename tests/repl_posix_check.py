@@ -17,7 +17,8 @@ try:
     os.write(master,b'+ UniqueN\t 1\r')
     receive(lambda s:re.search(rb'\n9\r*\n',s) is not None)
     os.write(master,b'\x1b[A\r')
-    receive(lambda s:re.search(rb'\n9\r*\n',s) is not None)
+    # Wait for the next prompt: the editor leaves raw mode while a line runs, so an early Ctrl-D is consumed by the canonical tty.
+    receive(lambda s:re.search(rb'\n9\r*\n',s) is not None and s.endswith(b'>>> '))
     os.write(master,b'\x04');child.wait(timeout=5);assert child.returncode==0
     print('POSIX shared REPL: Tab completes a declared variable; Up recalls and reruns the expression; Ctrl-D exits.')
 finally:

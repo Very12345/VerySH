@@ -1,4 +1,5 @@
 #pragma once
+#include <climits>
 // Static checking of instantiated signatures and parameterized container operations.
 // Unknown/Any values are checked at the runtime boundary, never assumed safe.
 namespace native {
